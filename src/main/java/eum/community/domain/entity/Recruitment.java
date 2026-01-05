@@ -1,6 +1,5 @@
 package eum.community.domain.entity;
 
-import eum.classroom.domain.entity.ClassRoom;
 import eum.community.global.constclass.RecruitmentStatus;
 import jakarta.persistence.*;
 import lombok.*;
