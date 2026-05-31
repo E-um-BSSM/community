@@ -1,7 +1,7 @@
 package eum.community.global.exception;
 
-import eum.community.domain.comment.application.exception.CommentNotFoundException;
-import eum.community.domain.post.application.exception.PostNotFoundException;
+import eum.community.domain.thread.application.exception.CommentNotFoundException;
+import eum.community.domain.thread.application.exception.ThreadNotFoundException;
 import eum.community.global.dto.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(PostNotFoundException.class)
-    public ResponseEntity<ApiResponse<String>> postNotFound(PostNotFoundException e) {
+    @ExceptionHandler(ThreadNotFoundException.class)
+    public ResponseEntity<ApiResponse<String>> threadNotFound(ThreadNotFoundException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.fail(e.getMessage()));
     }
 
