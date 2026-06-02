@@ -4,14 +4,13 @@ import eum.community.domain.thread.application.dto.request.CommentRequest;
 import eum.community.domain.thread.application.dto.response.CommentResponse;
 import eum.community.domain.thread.application.usecase.comment.*;
 import eum.community.global.dto.ApiResponse;
+import eum.community.global.dto.PagedResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -29,8 +28,11 @@ public class CommentController {
     }
 
     @GetMapping("/threads/{threadId}/comments")
-    public ResponseEntity<ApiResponse<List<CommentResponse>>> getList(@PathVariable Long threadId) {
-        return ResponseEntity.ok(ApiResponse.ok(getCommentListUseCase.getList(threadId)));
+    public ResponseEntity<ApiResponse<PagedResponse<CommentResponse>>> getList(
+            @PathVariable Long threadId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(ApiResponse.ok(getCommentListUseCase.getList(threadId, page, size)));
     }
 
     @PatchMapping("/comments/{commentId}")

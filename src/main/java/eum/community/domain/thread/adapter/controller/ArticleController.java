@@ -4,6 +4,7 @@ import eum.community.domain.thread.application.dto.request.ArticleRequest;
 import eum.community.domain.thread.application.dto.response.ArticleResponse;
 import eum.community.domain.thread.application.usecase.article.*;
 import eum.community.global.dto.ApiResponse;
+import eum.community.global.dto.PagedResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -11,7 +12,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/articles")
@@ -31,8 +31,10 @@ public class ArticleController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<ArticleResponse>>> getList() {
-        return ResponseEntity.ok(ApiResponse.ok(getArticleListUseCase.getList()));
+    public ResponseEntity<ApiResponse<PagedResponse<ArticleResponse>>> getList(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(ApiResponse.ok(getArticleListUseCase.getList(page, size)));
     }
 
     @GetMapping("/{id}")

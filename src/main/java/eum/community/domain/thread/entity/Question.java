@@ -35,4 +35,8 @@ public class Question extends BaseThread {
         this.acceptedAnswerId = commentId;
         this.isResolved = true;
     }
+
+    public void incrementViewCount() {
+        this.viewCount++;
+    }
 }

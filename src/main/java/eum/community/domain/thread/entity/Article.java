@@ -24,4 +24,8 @@ public class Article extends BaseThread {
         updateBase(title, content);
         this.status = status;
     }
+
+    public void incrementViewCount() {
+        this.viewCount++;
+    }
 }
