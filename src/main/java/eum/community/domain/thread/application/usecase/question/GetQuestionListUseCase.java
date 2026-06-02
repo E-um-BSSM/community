@@ -2,11 +2,11 @@ package eum.community.domain.thread.application.usecase.question;
 
 import eum.community.domain.thread.application.dto.response.QuestionResponse;
 import eum.community.domain.thread.application.repository.QuestionRepository;
+import eum.community.global.dto.PagedResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -14,8 +14,10 @@ public class GetQuestionListUseCase {
     private final QuestionRepository questionRepository;
 
     @Transactional(readOnly = true)
-    public List<QuestionResponse> getList() {
-        return questionRepository.findAllByOrderByCreatedAtDesc().stream()
-                .map(QuestionResponse::from).toList();
+    public PagedResponse<QuestionResponse> getList(int page, int size) {
+        return PagedResponse.from(
+                questionRepository.findAllByOrderByCreatedAtDesc(PageRequest.of(page, size))
+                        .map(QuestionResponse::from)
+        );
     }
 }

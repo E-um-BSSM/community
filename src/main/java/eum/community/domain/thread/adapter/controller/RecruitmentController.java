@@ -4,14 +4,13 @@ import eum.community.domain.thread.application.dto.request.RecruitmentRequest;
 import eum.community.domain.thread.application.dto.response.RecruitmentResponse;
 import eum.community.domain.thread.application.usecase.recruitment.*;
 import eum.community.global.dto.ApiResponse;
+import eum.community.global.dto.PagedResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/recruitments")
@@ -30,8 +29,10 @@ public class RecruitmentController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<RecruitmentResponse>>> getList() {
-        return ResponseEntity.ok(ApiResponse.ok(getRecruitmentListUseCase.getList()));
+    public ResponseEntity<ApiResponse<PagedResponse<RecruitmentResponse>>> getList(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(ApiResponse.ok(getRecruitmentListUseCase.getList(page, size)));
     }
 
     @GetMapping("/{id}")
